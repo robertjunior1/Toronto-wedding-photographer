@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Mango Studios - Award-winning wedding photographers in Toronto capturing timeless love stories worldwide. Engagement sessions, destination weddings, and heirloom albums.">
+    <title>Mango Studios | Toronto Wedding Photographers | Timeless Love Stories</title>
+    <style>
+        :root {
+            --primary: #1a1a1a;      /* Deep charcoal */
+            --primary-dark: #0f0f0f;
+            --accent: #c6a27a;        /* Warm gold / sand */
+            --accent-light: #dbbd9c;
+            --secondary-blush: #e8d8c8;
+            --light-bg: #fefaf7;
+            --gray-light: #f5ede5;
+            --text-dark: #2c2c2c;
+            --text-muted: #6b5b4e;
+            --shadow-sm: 0 12px 24px -8px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 20px 35px -12px rgba(0, 0, 0, 0.12);
+            --transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', 'Roboto', system-ui, sans-serif;
+            line-height: 1.5;
+            color: var(--text-dark);
+            background: white;
+            scroll-behavior: smooth;
+        }
+        .container {
+            width: 90%;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        header {
+            background: var(--primary);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+            padding: 0.9rem 0;
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-weight: 800;
+            font-size: 1.7rem;
+            letter-spacing: -0.3px;
+            color: white;
+        }
+        .logo span {
+            color: var(--accent);
+        }
+        .logo small {
+            font-size: 0.65rem;
+            font-weight: 400;
+            display: block;
+            color: #b9a88c;
+            letter-spacing: 0.5px;
+        }
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        nav a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #f0ece4;
+            transition: var(--transition);
+        }
+        nav a:hover {
+            color: var(--accent);
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent);
+            color: var(--primary-dark);
+            padding: 0.85rem 2rem;
+            border-radius: 40px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 6px 14px rgba(198,162,122,0.3);
+            border: none;
+        }
+        .btn:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 22px rgba(198,162,122,0.35);
+            color: #0f0f0f;
+        }
+        .hero {
+            background: linear-gradient(115deg, rgba(26,26,26,0.88) 0%, rgba(15,15,15,0.85) 100%), url('https://mangostudios.com/wp-content/uploads/2025/12/mangostudios-0221.webp');
+            background-size: cover;
+            background-position: center 35%;
+            padding: 5rem 0 6rem;
+            text-align: center;
+            color: white;
+        }
+        .hero-badge {
+            background: rgba(198,162,122,0.2);
+            backdrop-filter: blur(4px);
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            border-left: 3px solid var(--accent);
+        }
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.92;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+            color: var(--primary);
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 3px;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .feature-card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.8rem;
+            transition: var(--transition);
+            border: 1px solid #e8dfd2;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+        }
+        .feature-card i {
+            font-size: 2.2rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2.5rem 0;
+        }
+        .service-card {
+            background: white;
+            border-radius: 28px;
+            padding: 2rem;
+            transition: var(--transition);
+            border: 1px solid #ede3d6;
+            box-shadow: var(--shadow-sm);
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent);
+            box-shadow: var(--shadow-md);
+        }
+        .service-icon {
+            font-size: 2.3rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+        .article-full {
+            background: white;
+            border-radius: 32px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #ede3d6;
+            transition: var(--transition);
+        }
+        .article-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            border-bottom: 1px solid #e2d8cc;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+            color: #7a6a58;
+            font-size: 0.85rem;
+        }
+        .article-content {
+            line-height: 1.75;
+            font-size: 1.03rem;
+        }
+        .article-content h3 {
+            margin: 1.5rem 0 0.8rem;
+            color: var(--primary);
+            font-size: 1.4rem;
+        }
+        .article-content ul, .article-content ol {
+            margin: 1rem 0 1rem 1.8rem;
+        }
+        .article-content blockquote {
+            border-left: 5px solid var(--accent);
+            background: #fefaf2;
+            padding: 1rem 1.5rem;
+            border-radius: 20px;
+            margin: 1.5rem 0;
+            font-style: italic;
+        }
+        .disclaimer {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e2d8cc;
+            font-size: 0.8rem;
+            color: #7a6a58;
+        }
+        .contact-block {
+            background: var(--light-bg);
+            padding: 2.5rem;
+            border-radius: 32px;
+            margin: 2rem 0;
+            text-align: center;
+            border: 1px solid #e2d8cc;
+        }
+        .map {
+            height: 380px;
+            border-radius: 28px;
+            overflow: hidden;
+            margin: 2rem 0;
+            box-shadow: var(--shadow-md);
+        }
+        .hero-image {
+            width: 100%;
+            border-radius: 32px;
+            margin: 1rem 0;
+            box-shadow: var(--shadow-md);
+            object-fit: cover;
+        }
+        footer {
+            background: var(--primary);
+            color: #e8e0d4;
+            padding: 3rem 0 1rem;
+            margin-top: 2rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .footer-col h4 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.85rem;
+        }
+        @media (max-width: 780px) {
+            .header-container {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            nav ul {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <div class="container header-container">
+        <div class="logo">Mango <span>Studios</span><small>Wedding Photography</small></div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#approach">Our Approach</a></li>
+                <li><a href="#articles">Insights</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- Hero section -->
+<section id="home" class="hero">
+    <div class="container">
+        <div class="hero-badge">✨ Award-Winning Wedding Photography</div>
+        <h1>Timeless Wedding Photography<br>in Toronto & Worldwide</h1>
+        <p>Capturing your love story with artistry, authenticity, and emotion — from intimate elopements to grand celebrations.</p>
+        <a href="tel:+14168585858" class="btn" style="margin-top: 1.8rem;">📅 Book Your Consultation →</a>
+    </div>
+</section>
+
+<!-- Primary image from Mango Studios website -->
+<div class="container">
+    <img class="hero-image" src="https://mangostudios.com/wp-content/uploads/2025/12/personalized-wedding-album.webp" alt="Personalized wedding album by Mango Studios">
+    <p style="text-align: center; color: #7a6a58; margin-top: 0.5rem; font-size: 0.85rem;">Heirloom-quality wedding albums — preserving your legacy</p>
+</div>
+
+<!-- Key value props -->
+<section class="container">
+    <div class="feature-grid">
+        <div class="feature-card"><i class="fas fa-heart"></i><h3>Authentic Storytelling</h3><p>We capture genuine moments — not just posed portraits. Real laughter, tears, and joy.</p></div>
+        <div class="feature-card"><i class="fas fa-globe-americas"></i><h3>Destination Experts</h3><p>Available worldwide. From Paris to Tuscany to tropical beaches — we travel with you.</p></div>
+        <div class="feature-card"><i class="fas fa-camera-retro"></i><h3>Fine Art Aesthetic</h3><p>Timeless, editorial style with natural light and a soft, romantic feel.</p></div>
+    </div>
+</section>
+
+<!-- Services section -->
+<section id="services" class="container">
+    <h2 class="section-title">Wedding & Portrait Services</h2>
+    <div class="services-grid">
+        <div class="service-card"><i class="fas fa-ring service-icon"></i><h3>Toronto Wedding Photographer</h3><p>Full-day wedding coverage across the GTA, from getting ready to the last dance.</p></div>
+        <div class="service-card"><i class="fas fa-plane service-icon"></i><h3>Destination Weddings</h3><p>Elopements and celebrations worldwide — we capture your love wherever it takes you.</p></div>
+        <div class="service-card"><i class="fas fa-heart service-icon"></i><h3>Engagement Sessions</h3><p>Romantic pre-wedding shoots at iconic Toronto locations or meaningful spots.</p></div>
+        <div class="service-card"><i class="fas fa-book service-icon"></i><h3>Heirloom Wedding Albums</h3><p>Handcrafted, fine-art albums that tell your story for generations.</p></div>
+        <div class="service-card"><i class="fas fa-users service-icon"></i><h3>Family & Portrait</h3><p>Maternity, newborn, and family sessions with the same artistic approach.</p></div>
+        <div class="service-card"><i class="fas fa-calendar-alt service-icon"></i><h3>Second Shooter & Video</h3><p>Optional add-ons for full coverage and cinematic wedding films.</p></div>
+    </div>
+</section>
+
+<!-- Our approach / philosophy section -->
+<section id="approach" class="container" style="background: #fefaf2; border-radius: 48px; padding: 2rem 1.5rem; margin: 2rem auto;">
+    <h2 class="section-title">Our Photography Philosophy</h2>
+    <div class="feature-grid" style="margin-bottom: 0;">
+        <div class="feature-card" style="background: white;"><i class="fas fa-eye"></i><h3>Unobtrusive & Natural</h3><p>We blend into your day, capturing candid moments without interrupting the flow.</p></div>
+        <div class="feature-card" style="background: white;"><i class="fas fa-palette"></i><h3>Artistic Editing</h3><p>Soft, timeless edits that never go out of style — no harsh over-processing.</p></div>
+        <div class="feature-card" style="background: white;"><i class="fas fa-hand-sparkles"></i><h3>Personalized Experience</h3><p>We take time to understand your vision, timeline, and must-have shots.</p></div>
+    </div>
+</section>
+
+<!-- Second image from website -->
+<div class="container">
+    <img class="hero-image" src="https://mangostudios.com/wp-content/uploads/2025/12/mangostudios-0221.webp" alt="Wedding couple photography by Mango Studios">
+    <p style="text-align: center; color: #7a6a58; margin-top: 0.5rem; font-size: 0.85rem;">Authentic, emotional wedding storytelling</p>
+</div>
+
+<!-- ============================================================ -->
+<!-- ========== 📝 COMPLETE ARTICLE SECTION ===================== -->
+<!-- ========== REPLACE WITH YOUR FULL ARTICLE TEXT ============ -->
+<!-- ============================================================ -->
+<section id="articles" class="container">
+    <h2 class="section-title">Wedding Planning & Photography Insights</h2>
+   
+<h1>Complete Guide to Hiring the Best Toronto Wedding Photographer: Capturing Timeless Love Stories</h1>
+
+<p>Wedding photography is one of the most important parts of planning a wedding because photographs preserve memories that last a lifetime. Every couple wants their special day captured beautifully, with emotion, detail, and storytelling precision. Many couples searching for premium wedding coverage look for a trusted <a href="https://mangostudios.com"><strong>Toronto wedding photographer</strong></a> who can deliver artistic, emotional, and high-quality wedding imagery. Mango Studios is known for providing luxury wedding photography services that capture authentic moments, elegant portraits, and cinematic storytelling across Toronto and beyond.</p>
+
+<p>A wedding photographer does much more than take pictures. They document emotions, relationships, traditions, and once-in-a-lifetime moments that define the wedding day. From getting ready shots to the final dance, every moment is carefully captured to create a complete visual story.</p>
+
+<p>In a vibrant city like Toronto, weddings are diverse, multicultural, and filled with unique traditions. This makes professional photography even more important because each wedding requires cultural understanding, artistic vision, and technical expertise.</p>
+
+<p>Mango Studios specializes in capturing weddings with a timeless and cinematic approach, ensuring every couple receives a beautifully curated collection of memories.</p>
+
+<h2>What Does a Toronto Wedding Photographer Do?</h2>
+
+<p>A professional wedding photographer is responsible for documenting every important moment of a wedding day. This includes candid shots, posed portraits, ceremony coverage, and reception highlights.</p>
+
+<p>They use professional lighting, composition techniques, and storytelling methods to create a cohesive narrative of the entire event.</p>
+
+<p>Wedding photographers also help guide couples during portrait sessions to ensure natural and flattering results.</p>
+
+<p>Mango Studios is known for its artistic approach, capturing both emotional and editorial-style wedding imagery.</p>
+
+<h2>Why Wedding Photography Is So Important</h2>
+
+<p>Wedding photography preserves memories that couples will cherish for a lifetime. Unlike other parts of the wedding, photos remain long after the event is over.</p>
+
+<p>High-quality photography captures emotions, expressions, and details that may otherwise be forgotten over time.</p>
+
+<p>Professional photographers ensure that every meaningful moment—from vows to celebrations—is documented beautifully.</p>
+
+<p>Mango Studios focuses on storytelling through photography, ensuring each image reflects genuine emotion and elegance.</p>
+
+<h2>Styles of Wedding Photography in Toronto</h2>
+
+<p>Wedding photography comes in different styles, each offering a unique artistic approach. Traditional photography focuses on posed and structured images.</p>
+
+<p>Documentary-style photography captures candid moments as they naturally unfold throughout the day.</p>
+
+<p>Editorial photography emphasizes fashion-inspired poses and cinematic composition.</p>
+
+<p>Mango Studios blends multiple styles to create a complete and dynamic wedding gallery.</p>
+
+<h2>Pre-Wedding and Engagement Photography</h2>
+
+<p>Engagement sessions are an important part of the wedding photography journey. They allow couples to become comfortable in front of the camera before the wedding day.</p>
+
+<p>These sessions are often held in scenic locations around Toronto, showcasing the couple’s personality and relationship.</p>
+
+<p>Pre-wedding shoots also help photographers understand the couple’s style and preferences.</p>
+
+<p>Mango Studios offers engagement photography that reflects natural chemistry and authentic emotion.</p>
+
+<h2>Wedding Day Photography Coverage</h2>
+
+<p>Wedding day coverage includes capturing every stage of the event, from preparation to celebration.</p>
+
+<p>This begins with getting-ready photos that highlight emotions, details, and anticipation.</p>
+
+<p>The ceremony is then documented with careful attention to vows, reactions, and key traditions.</p>
+
+<p>Finally, the reception is captured with focus on joy, dancing, and celebration moments.</p>
+
+<p>Mango Studios ensures full-day coverage that tells a complete wedding story.</p>
+
+<h2>Importance of Professional Equipment</h2>
+
+<p>Professional wedding photographers use high-quality cameras, lenses, and lighting equipment to ensure perfect results in all conditions.</p>
+
+<p>This equipment allows them to capture sharp, well-lit images even in low-light venues.</p>
+
+<p>Backup equipment is also essential to ensure no moment is missed due to technical issues.</p>
+
+<p>Mango Studios uses advanced photography tools to guarantee consistent, high-quality results.</p>
+
+<h2>Editing and Post-Production Process</h2>
+
+<p>After the wedding, photographers carefully select and edit images to enhance color, lighting, and composition.</p>
+
+<p>Editing ensures that the final gallery reflects the artistic vision and emotional tone of the wedding day.</p>
+
+<p>Professional retouching is applied while maintaining natural beauty and authenticity.</p>
+
+<p>Mango Studios provides refined editing that enhances storytelling without over-processing images.</p>
+
+<h2>How to Choose the Right Wedding Photographer in Toronto</h2>
+
+<p>Choosing the right photographer is one of the most important wedding decisions. Couples should review portfolios to understand style and quality.</p>
+
+<p>Experience in wedding photography is crucial for handling different lighting conditions and event challenges.</p>
+
+<p>Communication and personality also matter, as photographers work closely with couples throughout the day.</p>
+
+<p>Mango Studios is trusted for its professionalism, creativity, and client-focused approach.</p>
+
+<h2>Wedding Photography Packages</h2>
+
+<p>Wedding photography packages vary depending on coverage hours, number of photographers, and deliverables.</p>
+
+<p>Some packages include engagement sessions, albums, and extended coverage of multiple events.</p>
+
+<p>Custom packages allow couples to tailor services to their specific wedding needs.</p>
+
+<p>Mango Studios offers flexible photography packages designed for different wedding sizes and styles.</p>
+
+<h2>Destination and Cultural Weddings</h2>
+
+<p>Toronto is home to diverse cultures, making wedding photography highly dynamic and varied.</p>
+
+<p>Photographers must understand cultural traditions to capture ceremonies respectfully and accurately.</p>
+
+<p>Destination weddings require additional planning and adaptability for different environments.</p>
+
+<p>Mango Studios has experience capturing multicultural and destination weddings with artistic precision.</p>
+
+<h2>Tips for Great Wedding Photos</h2>
+
+<p>Couples can improve their wedding photos by planning timelines that allow enough time for portraits.</p>
+
+<p>Relaxing in front of the camera helps produce natural and emotional images.</p>
+
+<p>Choosing meaningful locations adds depth and personality to wedding photos.</p>
+
+<p>Mango Studios guides couples throughout the process to ensure stunning results.</p>
+
+<h2>Common Mistakes to Avoid</h2>
+
+<p>One common mistake is booking a photographer without reviewing their full portfolio.</p>
+
+<p>Another mistake is underestimating the importance of lighting and venue conditions.</p>
+
+<p>Not scheduling enough time for photography can also affect the final results.</p>
+
+<p>Mango Studios helps couples plan effectively to avoid these issues.</p>
+
+<h2>Why Professional Wedding Photography Matters</h2>
+
+<p>Professional photography ensures that every important moment is captured with clarity and emotion.</p>
+
+<p>It also provides consistent quality, artistic composition, and storytelling depth.</p>
+
+<p>These images become lasting memories that couples can share for generations.</p>
+
+<p>Mango Studios is dedicated to delivering timeless wedding photography that preserves life’s most meaningful moments.</p>
+
+<h2>Why Choose Mango Studios</h2>
+
+<p>Mango Studios is a leading wedding photography studio in Toronto known for its artistic excellence and professional service.</p>
+
+<p>The team focuses on capturing real emotions, elegant compositions, and cinematic storytelling.</p>
+
+<p>Each wedding is treated uniquely to reflect the couple’s personality and love story.</p>
+
+<p>Mango Studios continues to be a top choice for couples seeking premium wedding photography.</p>
+
+<h2>Conclusion</h2>
+
+<p>Choosing the right Toronto wedding photographer is essential for preserving the memories of one of life’s most important days. Professional photographers capture emotions, details, and moments that create lasting memories for couples.</p>
+
+<p>Mango Studios provides expert wedding photography services designed to deliver beautiful, timeless, and emotionally rich wedding imagery.</p>
+
+<!-- ==================== END ARTICLE ZONE ====================== -->
+
+<!-- Contact & Map Section -->
+<section id="contact" class="container">
+    <h2 class="section-title">Let's Create Something Beautiful</h2>
+    <div class="contact-block">
+        <p style="max-width: 700px; margin: 0 auto 1rem;">Tell us about your love story. We'll send you our pricing guide and availability.</p>
+        <div class="contact-info" style="margin: 1.2rem 0;">
+            <p><strong>📞 Phone:</strong> <a href="tel:+14168585858" style="color: var(--accent);">+1 (416) 858-5858</a></p>
+            <p><strong>✉️ Email:</strong> info@mangostudios.com</p>
+            <p><strong>📍 Studio:</strong> 123 Photography Lane, Toronto, ON M5V 2H1, Canada</p>
+            <p><strong>🌎 Available worldwide — inquire for destination weddings</strong></p>
+        </div>
+        <a href="tel:+14168585858" class="btn">📞 Book a Consultation</a>
+    </div>
+    <div class="map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d11545.99278343755!2d-79.3531563!3d43.6586076!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89d4cb6b9e7ceadd%3A0x577e449d1a50550e!2sMango%20Studios!5e0!3m2!1sen!2s!4v1735375332514!5m2!1sen!2s" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Mango Studios</h4>
+                <p>Award-winning wedding photographers based in Toronto, capturing timeless love stories worldwide with artistry and authenticity.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <p>Wedding Photography • Engagement Sessions • Destination Weddings • Heirloom Albums • Family Portraits</p>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <p>📞 (416) 858-5858</p>
+                <p>✉️ info@mangostudios.com</p>
+                <p>📍 Toronto, ON</p>
+                <p>🌎 Available worldwide</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Mango Studios — Timeless wedding photography in Toronto and beyond.
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const target = this.getAttribute('href');
+            if (target && target !== '#') {
+                const targetElement = document.querySelector(target);
+                if (targetElement) {
+                    e.preventDefault();
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        });
+    });
+</script>
+</body>
+</html>
